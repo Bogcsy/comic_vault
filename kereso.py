@@ -29,7 +29,7 @@ def kereses_kiado_alapjan(kepregenyek, kiado):
 
 
 def olvasatlanok_szurese(kepregenyek):
-    """Olvasatlan képregények kigyűjtése (kiválogatás tétele)."""
+    """Olvasatlan képregények kigyűjtése."""
     olvasatlanok = []
     for k in kepregenyek:
         if k["allapot"].lower() == "olvasatlan":
@@ -38,16 +38,36 @@ def olvasatlanok_szurese(kepregenyek):
 
 
 def atlagos_ertekeles(kepregenyek):
-    """Az értékelt képregények átlagos értékelésének kiszámítása."""
-    pass
+    """A képregények értékelésének kiszámítása."""
+    osszeg = 0
+    darab = 0
+    for k in kepregenyek:
+        if k["ertekeles"] > 0:
+            osszeg += k["ertekeles"]
+            darab += 1
+    if darab == 0:
+        return 0.0
+    return round(osszeg / darab, 2)
 
 
 def legjobbra_ertekelt(kepregenyek):
-    """Legjobbra értékelt képregény megkeresése (maximumkiválasztás)."""
-    pass
+    """Legjobbra értékelt képregény megkeresése."""
+    if not kepregenyek:
+        return None
+    legjobb = kepregenyek[0]
+    for k in kepregenyek[1:]:
+        if k["ertekeles"] > legjobb["ertekeles"]:
+            legjobb = k
+    return legjobb
 
 
 def kiadok_szerinti_osszesites(kepregenyek):
-    """Kiadók szerinti darabszám összesítése szótár használatával."""
-    pass
-
+    """Kiadók szerinti darabszám összesítése."""
+    statisztika = {}
+    for k in kepregenyek:
+        kiado = k["kiado"]
+        if kiado in statisztika:
+            statisztika[kiado] += 1
+        else:
+            statisztika[kiado] = 1
+    return statisztika
