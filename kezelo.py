@@ -1,33 +1,22 @@
-def osszes_listazasa(kepregenyek):
-    """Összes képregény kiírása."""
+def uj_kepregeny(kepregenyek, cim, szam, kiado, ev, allapot, ertekeles):
+    """Új képregény (szótár) hozzáadása a listához."""
+    uj_elem = {
+        "cim": cim,
+        "szam": szam,
+        "kiado": kiado,
+        "ev": ev,
+        "allapot": allapot,
+        "ertekeles": ertekeles
+    }
+    kepregenyek.append(uj_elem)
+    return uj_elem
+
+
+def allapot_modositasa(kepregenyek, cim, uj_allapot, uj_ertekeles=None):
+    """Meglévő képregény állapotának (és opcionálisan értékelésének) módosítása."""
     pass
 
 
-def kereses_cim_alapjan(kepregenyek, keresett_szo):
-    """Keresés címrészlet alapján."""
-    pass
-
-
-def kereses_kiado_alapjan(kepregenyek, kiado):
-    """Keresés kiadó alapján."""
-    pass
-
-
-def olvasatlanok_szurese(kepregenyek):
-    """Olvasatlan képregények kigyűjtése."""
-    pass
-
-
-def atlagos_ertekeles(kepregenyek):
-    """A képregények értékelésének kiszámítása."""
-    pass
-
-
-def legjobbra_ertekelt(kepregenyek):
-    """Legjobbra értékelt képregény megkeresése."""
-    pass
-
-
-def kiadok_szerinti_osszesites(kepregenyek):
-    """Kiadók szerinti darabszám összesítése szótár használatával."""
+def kepregeny_torlese(kepregenyek, cim, szam):
+    """Meglévő képregény törlése cím és lapszám alapján."""
     pass
