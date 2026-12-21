@@ -14,7 +14,13 @@ def uj_kepregeny(kepregenyek, cim, szam, kiado, ev, allapot, ertekeles):
 
 def allapot_modositasa(kepregenyek, cim, uj_allapot, uj_ertekeles=None):
     """Meglévő képregény állapotának (és opcionálisan értékelésének) módosítása."""
-    pass
+    for kepregeny in kepregenyek:
+        if kepregeny["cim"].lower() == cim.lower():
+            kepregeny["allapot"] = uj_allapot
+            if uj_ertekeles is not None:
+                kepregeny["ertekeles"] = uj_ertekeles
+            return True
+    return False
 
 
 def kepregeny_torlese(kepregenyek, cim, szam):
