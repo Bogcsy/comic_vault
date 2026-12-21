@@ -25,4 +25,8 @@ def allapot_modositasa(kepregenyek, cim, uj_allapot, uj_ertekeles=None):
 
 def kepregeny_torlese(kepregenyek, cim, szam):
     """Meglévő képregény törlése cím és lapszám alapján."""
-    pass
+    for i, kepregeny in enumerate(kepregenyek):
+        if kepregeny["cim"].lower() == cim.lower() and kepregeny["szam"] == szam:
+            kepregenyek.pop(i)
+            return True
+    return False
