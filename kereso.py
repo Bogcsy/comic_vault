@@ -1,11 +1,22 @@
 def osszes_listazasa(kepregenyek):
-    """Összes képregény szép, átlátható kiírása."""
-    pass
+    """Összes képregény kiírása."""
+    if not kepregenyek:
+        print("Nincs megjeleníthető képregény.")
+        return
+    print(f"{'Cím':<25} | {'Szám':<5} | {'Kiadó':<15} | {'Év':<5} | {'Állapot':<11} | {'Értékelés'}")
+    print("-" * 80)
+    for k in kepregenyek:
+        ertekeles_szoveg = f"{k['ertekeles']}/5" if k["ertekeles"] > 0 else "-"
+        print(f"{k['cim']:<25} | #{k['szam']:<4} | {k['kiado']:<15} | {k['ev']:<5} | {k['allapot']:<11} | {ertekeles_szoveg}")
 
 
 def kereses_cim_alapjan(kepregenyek, keresett_szo):
-    """Keresés címrészlet alapján (kis- és nagybetű függetlenül)."""
-    pass
+    """Keresés címrészlet alapján."""
+    talalatok = []
+    for k in kepregenyek:
+        if keresett_szo.lower() in k["cim"].lower():
+            talalatok.append(k)
+    return talalatok
 
 
 def kereses_kiado_alapjan(kepregenyek, kiado):
@@ -31,3 +42,4 @@ def legjobbra_ertekelt(kepregenyek):
 def kiadok_szerinti_osszesites(kepregenyek):
     """Kiadók szerinti darabszám összesítése szótár használatával."""
     pass
+
