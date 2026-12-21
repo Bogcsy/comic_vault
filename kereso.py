@@ -21,12 +21,20 @@ def kereses_cim_alapjan(kepregenyek, keresett_szo):
 
 def kereses_kiado_alapjan(kepregenyek, kiado):
     """Keresés kiadó alapján."""
-    pass
+    talalatok = []
+    for k in kepregenyek:
+        if kiado.lower() in k["kiado"].lower():
+            talalatok.append(k)
+    return talalatok
 
 
 def olvasatlanok_szurese(kepregenyek):
     """Olvasatlan képregények kigyűjtése (kiválogatás tétele)."""
-    pass
+    olvasatlanok = []
+    for k in kepregenyek:
+        if k["allapot"].lower() == "olvasatlan":
+            olvasatlanok.append(k)
+    return olvasatlanok
 
 
 def atlagos_ertekeles(kepregenyek):
